@@ -1,0 +1,175 @@
+:root{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+}
+*, *::after, *::before{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    min-height: 100dvh;
+    background-color: rgb(197, 197, 197);
+}
+
+main{
+    section{
+        margin: 10px;
+        border: solid grey;
+        background-color: white;
+        &> *{
+            margin: 10px;
+        }
+    }
+    
+}
+
+/*Cabecera*/
+.checkbox-menu, .nav-app{
+    display: none;
+}
+.header-app{
+    display: flex;
+    background-color: darkblue;
+    color: white;
+    .app-name{
+        flex: 1 1 0;
+        text-align: center;
+    }
+}
+
+
+.checkbox-menu:checked + .nav-app{
+    display: inline-block;
+    list-style: inside;
+}
+
+/*Descendiente*/
+.noticia{   
+
+    &>p{
+        color: darkred;
+    }
+    p{
+        font-style: italic;
+    }
+    &>*>p{
+        text-indent: 20px;
+        border-left: solid;
+    }
+}
+/*Hermanos*/
+.capitulo{
+
+    h3 + p{
+        font-weight: bold;
+    }
+    #parrafoAviso {
+        background-color: gold;
+        & ~ p{
+            color: grey;
+            font-size: 0.8rem;
+        }
+    }
+}
+/*Respuesta pregunta 1*/
+/*Porque el indicamos que solo cambian aquellas etiquetas parrafo, 
+si utilizaramos ( * ) ahi si que seleccionaria a todos los hermanos incluido el span*/
+
+/*Respuesta pregunta 2*/
+/*Porque el combinado + solo selecciona al siguiente hermano no a todos*/
+
+
+/*Atr Combinados*/
+
+.descargas{
+    padding-left: 25px;
+    &>li>a{
+        text-decoration: none;
+        /*color: green;*/
+        &[href^="http://"]{
+            color: red;
+        }
+        /*Corregida*/
+        &[href^="https://"]{
+            color: green;
+        }
+        &~.icono{
+            display: none;
+        }
+        &[href$=".pdf"]{
+            &+.icono-pdf{
+                display: inline-block;
+            };
+        }
+        &[href$=".docx"]{
+            &~.icono-word{ /*si se utiliza +, no se podra mostrar los word ya que + ya esta siendo ocupada por los pdf */
+                display: inline-block;
+            };
+        }
+    }
+}
+.etiquetas{
+    color: white;
+    &>span{
+        padding: 5px;
+        background-color:  green;
+        &+span{
+            background-color: orange;
+            &+span{
+                background-color: red;
+            }
+        }
+        /*Correcion
+        [data-nivel="basico"]   { background-color: green; }
+        [data-nivel="medio"]    { background-color: orange; }
+        [data-nivel="avanzado"] { background-color: red; }*/
+    }
+}
+
+/*pestañas, acordeon, radio*/
+
+.acordeon{
+    &>label{
+        display: block;
+        color: blue;
+        padding-block: 5px 5px;
+        cursor: pointer;
+        &:has(+ input[type=radio]:checked){
+        text-decoration: underline;
+    }
+    }
+    &>input, >p{
+        display: none;
+    }
+    &>input:checked + p{
+        display: block;
+        padding-left: 20px;
+    }
+}
+
+/*lista tareas, checkbox y transicion*/
+
+.tareas{
+    list-style: none;
+    &>li{
+        /*
+        &>input:checked + label{
+            text-decoration: line-through;
+            color: grey;
+            transition-duration: 1s;
+            transition-property: color;
+        }
+        */
+        /*Corregida*/
+        &>input:checked + label{
+            text-decoration: line-through;
+            color: grey;
+        }
+        &>label{
+            transition-duration: 1s;
+            transition-property: color;
+        }
+    }
+}
+    

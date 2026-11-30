@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repaso de combinadores CSS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===================================================== -->
+    <!-- CABECERA + MENÚ HAMBURGUESA (checkbox + nav)          -->
+    <!-- ===================================================== -->
+    <header class="header-app">
+        <div>
+            <label for="tChkMenu" class="label-menu">☰</label>
+        </div>
+        <div class="app-name">Repaso de combinadores CSS</div>
+        <div>DIW</div>
+    </header>
+
+    <input type="checkbox" id="tChkMenu" class="checkbox-menu">
+    <nav class="nav-app">
+        <ul>
+            <li><a href="#ejercicio1">1. Descendiente e hijo</a></li>
+            <li><a href="#ejercicio2">2. Hermanos</a></li>
+            <li><a href="#ejercicio3">3. Atributos</a></li>
+            <li><a href="#ejercicio4">4. Pestañas con radio</a></li>
+            <li><a href="#ejercicio5">5. Lista de tareas</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <!-- ===================================================== -->
+        <!-- EJERCICIO 1: DESCENDIENTE ( ) E HIJO (>)              -->
+        <!-- ===================================================== -->
+        <section id="ejercicio1">
+            <h2>1. Descendiente ( ) e hijo ( &gt; )</h2>
+
+            <article class="noticia">
+                <h3>Noticia del instituto</h3>
+                <p>Párrafo HIJO directo del artículo (1).</p>
+                <p>Párrafo HIJO directo del artículo (2).</p>
+
+                <div class="cita">
+                    <p>Párrafo NIETO: está dentro de un div dentro del artículo (1).</p>
+                    <p>Párrafo NIETO: está dentro de un div dentro del artículo (2).</p>
+                </div>
+
+                <p>Párrafo HIJO directo del artículo (3).</p>
+            </article>
+        </section>
+
+
+        <!-- ===================================================== -->
+        <!-- EJERCICIO 2: HERMANO ADYACENTE (+) Y HERMANOS (~)     -->
+        <!-- ===================================================== -->
+        <section id="ejercicio2">
+            <h2>2. Hermano adyacente ( + ) y hermanos siguientes ( ~ )</h2>
+
+            <div class="capitulo">
+                <h3>Capítulo 1: Selectores</h3>
+                <p>Primer párrafo después del título (solo este es el hermano adyacente).</p>
+                <p>Segundo párrafo del capítulo.</p>
+                <p id="parrafoAviso">AVISO: a partir de aquí el contenido es de ampliación.</p>
+                <p>Párrafo de ampliación 1.</p>
+                <span>Un span en medio que también es hermano.</span>
+                <p>Párrafo de ampliación 2.</p>
+                <p>Párrafo de ampliación 3.</p>
+            </div>
+        </section>
+
+
+        <!-- ===================================================== -->
+        <!-- EJERCICIO 3: SELECTORES DE ATRIBUTO + COMBINADORES    -->
+        <!-- ===================================================== -->
+        <section id="ejercicio3">
+            <h2>3. Selectores de atributo combinados</h2>
+
+            <ul class="descargas">
+                <li>
+                    <a href="http://www.iesramonarcas.es/diw/tema1.pdf">Apuntes tema 1</a>
+                    <span class="icono icono-pdf">PDF</span>
+                    <span class="icono icono-word">WORD</span>
+                </li>
+                <li>
+                    <a href="https://www.iesramonarcas.es/diw/tema2.docx">Apuntes tema 2</a>
+                    <span class="icono icono-pdf">PDF</span>
+                    <span class="icono icono-word">WORD</span>
+                </li>
+                <li>
+                    <a href="https://www.iesramonarcas.es/diw/tema3.txt">Apuntes tema 3</a>
+                    <span class="icono icono-pdf">PDF</span>
+                    <span class="icono icono-word">WORD</span>
+                </li>
+                <li>
+                    <a href="https://www.iesramonarcas.es/diw/tema4.pdf">Apuntes tema 4</a>
+                    <span class="icono icono-pdf">PDF</span>
+                    <span class="icono icono-word">WORD</span>
+                </li>
+                <li>
+                    <a href="http://www.iesramonarcas.es/diw/tema5.docx">Apuntes tema 5</a>
+                    <span class="icono icono-pdf">PDF</span>
+                    <span class="icono icono-word">WORD</span>
+                </li>
+            </ul>
+
+            <div class="etiquetas">
+                <span data-nivel="basico">Nivel básico</span>
+                <span data-nivel="medio">Nivel medio</span>
+                <span data-nivel="avanzado">Nivel avanzado</span>
+            </div>
+        </section>
+
+
+        <!-- ===================================================== -->
+        <!-- EJERCICIO 4: PESTAÑAS / ACORDEÓN CON RADIO + :checked -->
+        <!-- ===================================================== -->
+        <section id="ejercicio4">
+            <h2>4. Acordeón con radio buttons</h2>
+
+            <div class="acordeon">
+                <label for="tRadJunior">Desarrollador Junior</label>
+                <input type="radio" name="puesto" id="tRadJunior">
+                <p class="descripcion">El junior aprende del equipo, corrige errores sencillos y escribe sus primeros componentes con supervisión.</p>
+
+                <label for="tRadSenior">Desarrollador Senior</label>
+                <input type="radio" name="puesto" id="tRadSenior">
+                <p class="descripcion">El senior diseña soluciones, revisa el código de los demás y ayuda a los juniors a crecer.</p>
+
+                <label for="tRadPM">Product Manager</label>
+                <input type="radio" name="puesto" id="tRadPM">
+                <p class="descripcion">El product manager decide qué se construye, prioriza tareas y habla con los clientes.</p>
+
+                <label for="tRadCTO">CTO</label>
+                <input type="radio" name="puesto" id="tRadCTO">
+                <p class="descripcion">El CTO marca la dirección tecnológica de la empresa y coordina a todos los equipos.</p>
+            </div>
+        </section>
+
+
+        <!-- ===================================================== -->
+        <!-- EJERCICIO 5: LISTA DE TAREAS CON CHECKBOX + TRANSICIÓN -->
+        <!-- ===================================================== -->
+        <section id="ejercicio5">
+            <h2>5. Lista de tareas con checkbox</h2>
+
+            <ul class="tareas">
+                <li>
+                    <input type="checkbox" id="tChkTarea1">
+                    <label for="tChkTarea1">Repasar el combinador descendiente</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="tChkTarea2">
+                    <label for="tChkTarea2">Repasar el combinador hijo</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="tChkTarea3">
+                    <label for="tChkTarea3">Repasar el hermano adyacente</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="tChkTarea4">
+                    <label for="tChkTarea4">Repasar los hermanos siguientes</label>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Los combinadores son " ", "&gt;", "+" y "~".</p>
+    </footer>
+
+</body>
+</html>
