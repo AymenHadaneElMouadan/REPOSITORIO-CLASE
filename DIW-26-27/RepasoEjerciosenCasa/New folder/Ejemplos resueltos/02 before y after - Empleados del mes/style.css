@@ -1,0 +1,88 @@
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+}
+
+*, *::before, *::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Requisito 1: fondo oscuro y tarjetas centradas, en fila y separadas */
+body {
+    min-height: 100dvh;
+    background-color: #1e1e2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3rem;
+}
+
+.employee {
+    /* Requisito 2 */
+    width: 12rem;
+    height: 18rem;
+    background-color: white;
+    border: solid 4px var(--color);    /* el color llega desde el style del HTML */
+    border-radius: 1rem;
+    box-shadow: 10px 10px 20px black;
+
+    /* IMPRESCINDIBLE: el padre relative para colocar los pseudoelementos absolute */
+    position: relative;
+
+    /* Requisito 5: el texto (nombre) abajo del todo, centrado */
+    display: grid;
+    align-content: end;
+    text-align: center;
+    padding: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+
+    /* Requisito 3: píldora con el cargo sobre el borde superior */
+    &::before {
+        content: attr(data-role);       /* lee el atributo data-role */
+        position: absolute;
+        top: -0.75rem;                  /* la mitad de la píldora por encima del borde */
+        left: 50%;
+        translate: -50%;                /* centrado horizontal (truco del profesor) */
+        width: max-content;             /* que no se parta en dos líneas */
+        padding: 0.2em 1em;
+        border-radius: 1em;
+        background-color: var(--color);
+        color: white;
+        font-size: 0.7rem;
+        text-transform: capitalize;
+    }
+
+    /* Requisito 4: avatar redondo con las iniciales */
+    &::after {
+        content: attr(data-initials);
+        position: absolute;
+        top: 15%;
+        left: 50%;
+        translate: -50%;
+        width: 60%;
+        aspect-ratio: 1;                /* alto = ancho -> cuadrado */
+        border-radius: 50%;             /* cuadrado -> círculo */
+        background-color: var(--color);
+        color: white;
+        font-size: 2.5rem;
+        display: grid;
+        place-content: center;          /* iniciales en el centro del círculo */
+    }
+}
+
+/* Requisito 6: concatenar texto fijo + attr() + texto fijo */
+.antiguedad {
+    &::before {
+        content: "★ " attr(data-years) " años en la empresa";
+        display: block;
+        margin-top: 0.3rem;
+        font-size: 0.6rem;
+        font-weight: normal;
+        text-transform: initial;        /* anula el uppercase heredado de la tarjeta */
+        color: grey;
+    }
+}

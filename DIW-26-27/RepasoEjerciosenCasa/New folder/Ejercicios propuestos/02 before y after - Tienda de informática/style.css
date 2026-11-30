@@ -1,0 +1,134 @@
+/* Escribe aquí tu solución */
+:root{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+}
+*, *::after, *::before{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100dvh;
+    background-color: beige;
+    text-align: center;
+    padding: 10px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+
+}
+
+.productos{
+    position: relative;
+    display: flex;
+    .producto{
+        display: grid;
+        position: relative;
+        place-items: center;
+        border: solid 2px var(--color);
+        width: 12rem;
+        height: 9rem;
+        margin: 20px;
+        border-radius: 1rem;
+        font-weight: bold;
+        
+    }
+    ::before{
+        position: absolute;
+        border: solid 2px var(--color);
+        background-color: var(--color);
+        border-radius: 0.5rem;
+        color: white;
+        content:attr(data-etiqueta);
+        top: -10%;
+        right: -10%;
+        rotate: 10deg;
+        width: max-content;
+    }
+    ::after{
+        content: attr(data-precio) " €";
+        color: var(--color);
+    }
+}
+.ventajas{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    ul{
+        list-style: none;
+        text-align: left;
+        li::before{
+            position: relative;
+            left: -5%;
+            color: green;
+            content:"✔";
+        }
+    }
+}
+.opinion{
+    position: relative;
+    font-style: italic;
+    font-size: 1.2rem;
+    &::before, &::after{
+        color: red;
+        font-size: 50px;
+        vertical-align: middle
+    }
+    &::before{
+        content: "“";
+        
+    }
+    &::after{
+        content: "”";
+    }
+}
+.autor{
+    &::after{
+        font-size: 0.7rem;
+        color: grey;
+        display: block;
+        font-style: normal;
+        content: "— " attr(data-autor);
+    }
+}
+.enlaces{
+    .info{
+        display: inline-block;
+        position: relative;
+        color: white;
+        border: solid rgb(103, 103, 255);
+        background-color: rgb(103, 103, 255);
+        border-radius: 50%;
+        width: 1.5rem;
+        aspect-ratio: 1;
+
+        &:hover::before{
+            content: " "attr(data-tip);
+            position: absolute;
+            background-color: black;
+            border-radius: 0.5rem;
+            padding: 5px;
+            color: white;
+            font-size: 15px;
+            white-space: nowrap;
+            left: 50%;
+            translate: -50%;
+            bottom: 150%;
+        }
+    }
+}
+.enlaces{
+    a[href^="http"]{
+        &::after{
+        content: "↗";
+        display: inline-block;
+        }
+    }
+}

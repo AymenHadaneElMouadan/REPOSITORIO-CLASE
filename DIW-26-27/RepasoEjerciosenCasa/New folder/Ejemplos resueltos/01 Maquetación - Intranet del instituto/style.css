@@ -1,0 +1,168 @@
+/* ============================================================
+   Requisito 1: fuente y variables de color en :root
+   ============================================================ */
+:root {
+    --color-header: crimson;
+    --color-nav: seagreen;
+    --color-main: royalblue;
+    --color-avisos: gold;
+    --color-calendario: cyan;
+    --color-footer: magenta;
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Requisito 2: reset para TODOS los elementos y pseudoelementos */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MÓVIL (sin media query) -> mobile first
+   ============================================================ */
+
+/* Requisito 4: una columna y como mínimo el alto de la pantalla */
+body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Requisito 5: el orden visual se cambia con "order".
+   OJO: los elementos sin order valen 0 y se pondrían los primeros,
+   así que se le da order a TODOS (también a los ocultos, porque en
+   tablet el grid coloca los elementos siguiendo este mismo order). */
+.header-app {
+    background-color: var(--color-header);
+    order: 1;
+}
+
+.aside-avisos {
+    background-color: var(--color-avisos);
+    order: 2;
+}
+
+.nav-app {
+    background-color: var(--color-nav);
+    order: 3;
+    display: none;              /* Requisito 6 */
+}
+
+.main-app {
+    background-color: var(--color-main);
+    order: 4;
+    flex: 1 1 0;                /* Requisito 7: crece para ocupar lo que sobra */
+    display: flex;
+    flex-direction: column;
+
+    .modulo {
+        flex: 1 1 0;            /* Requisito 7: módulos a partes iguales */
+        padding: 0.5rem;
+    }
+
+    /* Requisito 3: cada módulo con su color */
+    .modulo-1 { background-color: yellow; }
+    .modulo-2 { background-color: orange; }
+    .modulo-3 { background-color: chartreuse; }
+    .modulo-4 { background-color: chocolate; }
+    .modulo-5 { background-color: lightpink; }
+    .modulo-6 { background-color: plum; }
+}
+
+.footer-app {
+    background-color: var(--color-footer);
+    order: 5;
+}
+
+.aside-calendario {
+    background-color: var(--color-calendario);
+    order: 6;
+    display: none;              /* Requisito 6 */
+}
+
+
+/* ============================================================
+   TABLET (>= 768px)
+   ============================================================ */
+@media screen and (width >= 768px) {
+
+    /* Requisitos 8 y 9: alto exacto de pantalla y rejilla de 2 columnas.
+       Filas: header | avisos | (nav + main) | footer  */
+    body {
+        height: 100dvh;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto auto 1fr auto;
+    }
+
+    .nav-app {
+        display: block;
+    }
+
+    /* Requisito 10: ocupan las 2 columnas */
+    .header-app, .aside-avisos, .footer-app {
+        grid-column: span 2;
+    }
+
+    /* Requisito 11: menú vertical con las opciones repartidas en todo el alto */
+    .nav-app ul {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        list-style: none;
+    }
+
+    .nav-app li {
+        flex: 1 1 0;
+        align-content: center;  /* centra el texto en vertical */
+        padding: 0 1rem;
+        border: solid 3px darkgreen;
+        background-color: lightgreen;
+    }
+
+    /* El main tiene alto fijo (1fr), así que no debe desbordarse */
+    .main-app {
+        overflow-y: hidden;
+    }
+
+    /* Requisito 12: cada módulo con su propio scroll */
+    .modulo {
+        overflow-y: scroll;
+    }
+}
+
+
+/* ============================================================
+   MONITOR (>= 1280px)
+   ============================================================ */
+@media screen and (width >= 1280px) {
+
+    /* Requisito 13: ahora con grid-template-areas.
+       Cada cadena es una fila y cada palabra una celda. */
+    body {
+        grid-template-columns: auto 1fr 15rem;
+        grid-template-rows: auto 1fr auto auto;
+        grid-template-areas:
+            "header header  header"
+            "nav    main    calendario"
+            "nav    avisos  calendario"
+            "footer footer  footer";
+    }
+
+    /* Al usar áreas con nombre se anula el "span 2" de tablet */
+    .header-app       { grid-area: header; }
+    .nav-app          { grid-area: nav; }
+    .main-app         { grid-area: main; }
+    .aside-avisos     { grid-area: avisos; }
+    .aside-calendario { grid-area: calendario; display: block; }
+    .footer-app       { grid-area: footer; }
+
+    /* Requisito 14: módulos en rejilla 3 x 2 */
+    .main-app {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+    }
+}

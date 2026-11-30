@@ -1,0 +1,155 @@
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+}
+
+*, *::before, *::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100dvh;
+    padding: 1rem;
+}
+
+h1, h2 {
+    margin-bottom: 0.5rem;
+}
+
+label {
+    cursor: pointer;
+}
+
+
+/* ============================================================
+   Requisito 1: ningún input visible (se usan a través de su label)
+   ============================================================ */
+input[type=radio], input[type=checkbox] {
+    display: none;
+}
+
+
+/* ============================================================
+   PESTAÑAS
+   ============================================================ */
+
+/* Requisito 2: pestañas en horizontal y sin viñetas.
+   "ul > li > label" = label HIJO de li HIJO de ul */
+ul {
+    display: flex;
+    list-style: none;
+    margin: 1rem 0;
+    border-bottom: solid 3px #333;
+
+    > li > label {
+        display: block;
+        padding: 0.5rem 1rem;
+        border: solid 3px #333;
+        border-bottom: none;
+        border-radius: 0.5rem 0.5rem 0 0;
+    }
+}
+
+/* Requisito 3: todas las secciones ocultas... */
+section {
+    display: none;
+}
+
+/* ...menos la que va JUSTO DESPUÉS (+) del radio marcado */
+input[type=radio]:checked + section {
+    display: block;
+}
+
+/* Requisito 4: la pestaña activa.
+   El label NO es hermano de su radio (está dentro del ul), así que
+   no sirven ni + ni ~. Se pregunta desde el body con :has() */
+body:has(#tRadEntrantes:checked) label[for=tRadEntrantes],
+body:has(#tRadPrincipales:checked) label[for=tRadPrincipales],
+body:has(#tRadPostres:checked) label[for=tRadPostres] {
+    background-color: #333;
+    color: white;
+}
+
+
+/* ============================================================
+   TABLAS
+   ============================================================ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+
+    td {
+        padding: 0.5rem;
+        border-bottom: solid 1px lightgrey;
+    }
+
+    /* Requisito 5: filas pares */
+    tbody > tr:nth-child(even) {
+        background-color: #eee;
+    }
+
+    /* Requisito 6: la última celda HIJA directa de cada fila (el precio) */
+    tr > td:last-child {
+        text-align: right;
+        font-weight: bold;
+    }
+
+    /* Requisito 7b: la fila entera cuando CONTIENE un checkbox marcado.
+       Va después de nth-child para ganarle en la cascada */
+    tr:has(input[type=checkbox]:checked) {
+        background-color: palegreen;
+    }
+}
+
+/* Requisito 7a: el label que va justo después del checkbox, con transición.
+   OJO: "td >" es necesario. Sin él, el label de "Mostrar alérgenos"
+   (que también es checkbox + label) se tacharía y llevaría casilla. */
+td > input[type=checkbox] + label {
+    transition-property: color;
+    transition-duration: 1s;
+
+    /* Requisito 8: casilla dibujada con ::before */
+    &::before {
+        content: "☐ ";
+    }
+}
+
+td > input[type=checkbox]:checked + label {
+    color: green;
+    text-decoration: line-through;
+
+    &::before {
+        content: "☑ ";
+    }
+}
+
+
+/* ============================================================
+   ALÉRGENOS
+   ============================================================ */
+
+/* Requisito 9: selector de atributo (cualquier elemento que TENGA data-alergeno) */
+[data-alergeno] {
+    display: none;
+    font-size: 0.7rem;
+    color: crimson;
+
+    /* Requisito 10: el texto sale del propio atributo */
+    &::after {
+        content: " (" attr(data-alergeno) ")";
+    }
+}
+
+/* Requisito 10: "~" = TODOS los hermanos posteriores.
+   Las 3 sections son hermanas posteriores de #tChkAlergenos,
+   y el espacio busca los span descendientes dentro de cada una */
+#tChkAlergenos:checked ~ section [data-alergeno] {
+    display: inline;
+}
+
+/* Requisito 11: el label va justo después de su checkbox -> "+" */
+#tChkAlergenos:checked + label {
+    text-decoration: underline;
+}

@@ -1,0 +1,231 @@
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+/* Requisito 1: cielo a pantalla completa */
+body {
+    min-height: 100dvh;
+    background-color: skyblue;
+    overflow: hidden;               /* que el coche al salir no cree scroll */
+}
+
+.carretera {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 25%;
+    background-color: dimgray;
+
+    /* línea discontinua hecha con un pseudoelemento */
+    &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        border-top: dashed 6px white;
+    }
+}
+
+
+/* ============================================================
+   Requisito 2: SOL -> dos animaciones con propiedades largas
+   (los valores van en el mismo orden que los nombres)
+   ============================================================ */
+.sol {
+    position: absolute;
+    top: 5%;
+    right: 5%;
+    width: 120px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: gold;
+    border: dashed 10px orange;     /* el borde discontinuo deja ver el giro */
+
+    animation-name: girar, latir;
+    animation-duration: 10s, 2s;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite;    /* un solo valor vale para las dos */
+    animation-direction: normal;
+    animation-fill-mode: both;
+}
+
+@keyframes girar {
+    from { rotate: 0deg; }
+    to   { rotate: 360deg; }
+}
+
+@keyframes latir {
+    0%   { scale: 1; }
+    50%  { scale: 1.2; }
+    100% { scale: 1; }
+}
+
+
+/* ============================================================
+   Requisito 3: SEMÁFORO -> mismo ciclo de 6 s, un keyframes por luz
+   0-33 % roja, 33-66 % ámbar, 66-100 % verde
+   ============================================================ */
+.semaforo {
+    position: absolute;
+    left: 10%;
+    bottom: 25%;                    /* apoyado en la carretera */
+    width: 70px;
+    padding: 8px;
+    background-color: black;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .luz {
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        opacity: 0.2;
+        animation-duration: 6s;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+    }
+
+    .luz-roja  { background-color: red;    animation-name: encender-roja; }
+    .luz-ambar { background-color: orange; animation-name: encender-ambar; }
+    .luz-verde { background-color: lime;   animation-name: encender-verde; }
+}
+
+/* Dos porcentajes casi iguales (33 % y 33.1 %) = cambio de golpe */
+@keyframes encender-roja {
+    0%    { opacity: 1; }
+    33%   { opacity: 1; }
+    33.1% { opacity: 0.2; }
+    100%  { opacity: 0.2; }
+}
+
+@keyframes encender-ambar {
+    0%    { opacity: 0.2; }
+    33%   { opacity: 0.2; }
+    33.1% { opacity: 1; }
+    66%   { opacity: 1; }
+    66.1% { opacity: 0.2; }
+    100%  { opacity: 0.2; }
+}
+
+@keyframes encender-verde {
+    0%    { opacity: 0.2; }
+    66%   { opacity: 0.2; }
+    66.1% { opacity: 1; }
+    100%  { opacity: 1; }
+}
+
+
+/* ============================================================
+   Requisito 4: COCHE -> movimiento + bote a la vez
+   Forma abreviada (orden del profesor):
+   nombre duración timing retraso iteraciones dirección fill-mode
+   ============================================================ */
+.coche {
+    position: absolute;             /* necesario para animar left */
+    bottom: 8%;
+    font-size: 6rem;
+    scale: -1 1;                    /* espejo horizontal: el emoji mira a la derecha y el coche va a la izquierda */
+    animation:
+        cruzar 5s linear 0s infinite normal both,
+        botar 0.3s ease-in-out 0s infinite alternate both;
+
+    /* Requisito 5: empieza parado */
+    animation-play-state: paused;
+}
+
+/* Requisito 5: cuando el checkbox está marcado, el coche se mueve.
+   :has() permite que el body "pregunte" por el checkbox */
+body:has(#tChkArrancar:checked) {
+    .coche {
+        animation-play-state: running;
+    }
+}
+
+@keyframes cruzar {
+    from { left: 85%; }     /* empieza dentro de la pantalla para verlo parado */
+    to   { left: -20%; }    /* sale por la izquierda */
+}
+
+@keyframes botar {
+    from { translate: 0 0; }
+    to   { translate: 0 -10px; }
+}
+
+
+/* ============================================================
+   Requisitos 5 y 6: BOTÓN (label) con texto en ::after y transición
+   ============================================================ */
+#tChkArrancar {
+    display: none;                  /* el checkbox no se ve, se pulsa el label */
+}
+
+.boton {
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    padding: 0.75rem 1.5rem;
+    border-radius: 2rem;
+    background-color: seagreen;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition-property: scale;
+    transition-duration: 0.3s;
+
+    &::after {
+        content: "Arrancar";
+    }
+
+    &:hover {
+        scale: 1.1;
+    }
+}
+
+/* El label va DESPUÉS del checkbox -> se puede usar el combinador + */
+#tChkArrancar:checked + .boton {
+    background-color: crimson;
+
+    &::after {
+        content: "Parar";
+    }
+}
+
+
+/* ============================================================
+   Requisito 7: MENSAJE que aparece a los 3 s y se queda.
+   fill-mode both: durante el retraso aplica el "from" (oculto)
+   y al terminar mantiene el "to" (visible).
+   ============================================================ */
+.message {
+    position: absolute;
+    left: 50%;
+    translate: -50%;
+    width: max-content;
+    padding: 0.5rem 1.5rem;
+    background-color: white;
+    border: solid 3px black;
+    font-size: 2rem;
+
+    animation: aparecer 1s ease-out 3s 1 normal both;
+}
+
+@keyframes aparecer {
+    from {
+        top: -20%;
+        opacity: 0;
+    }
+    to {
+        top: 25%;
+        opacity: 1;
+    }
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta del restaurante</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Restaurante El Combinador</h1>
+
+    <input type="checkbox" id="tChkAlergenos">
+    <label for="tChkAlergenos">Mostrar alérgenos</label>
+
+    <ul>
+        <li><label for="tRadEntrantes">Entrantes</label></li>
+        <li><label for="tRadPrincipales">Principales</label></li>
+        <li><label for="tRadPostres">Postres</label></li>
+    </ul>
+
+    <input type="radio" name="categoria" id="tRadEntrantes" checked>
+    <section>
+        <h2>Entrantes</h2>
+        <table>
+            <tbody>
+                <tr>
+                    <td>
+                        <input type="checkbox" id="tChkCroquetas">
+                        <label for="tChkCroquetas">Croquetas caseras</label>
+                        <span data-alergeno="gluten, lácteos"></span>
+                    </td>
+                    <td>8,50 €</td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="checkbox" id="tChkEnsalada">
+                        <label for="tChkEnsalada">Ensalada murciana</label>
+                        <span data-alergeno="pescado"></span>
+                    </td>
+                    <td>7,00 €</td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="checkbox" id="tChkZarangollo">
+                        <label for="tChkZarangollo">Zarangollo</label>
+                        <span data-alergeno="huevo"></span>
+                    </td>
+                    <td>6,50 €</td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="checkbox" id="tChkMarineras">
+                        <label for="tChkMarineras">Marineras</label>
+                        <span data-alergeno="gluten, pescado"></span>
+                    </td>
+                    <td>2,20 €</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <input type="radio" name="categoria" id="tRadPrincipales">
+    <section>
+        <h2>Principales</h2>
+        <table>
+            <tbody>
+                <tr>
+                    <td>
+                        <input type="checkbox" id="tChkCaldero">
+                        <label for="tChkCaldero">Arroz caldero</label>
+                        <span data-alergeno="pescado, crustáceos"></span>
+                    </td>
+                    <td>16,00 €</td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="checkbox" id="tChkPastel">
+                        <label for="tChkPastel">Pastel de carne</label>
+                        <span data-alergeno="gluten, huevo"></span>
+                    </td>
+                    <td>4,00 €</td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="checkbox" id="tChkSecreto">
+                        <label for="tChkSecreto">Secreto ibérico</label>
+                        <span data-alergeno="ninguno"></span>
+                    </td>
+                    <td>14,50 €</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <input type="radio" name="categoria" id="tRadPostres">
+    <section>
+        <h2>Postres</h2>
+        <table>
+            <tbody>
+                <tr>
+                    <td>
+                        <input type="checkbox" id="tChkPaparajotes">
+                        <label for="tChkPaparajotes">Paparajotes</label>
+                        <span data-alergeno="gluten, huevo, lácteos"></span>
+                    </td>
+                    <td>5,00 €</td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="checkbox" id="tChkTarta">
+                        <label for="tChkTarta">Tarta de queso</label>
+                        <span data-alergeno="lácteos, huevo"></span>
+                    </td>
+                    <td>5,50 €</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</body>
+</html>

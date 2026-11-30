@@ -1,0 +1,204 @@
+/* Escribe aquí tu solución */
+:root{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    --color-texto: white;
+    --color-fondo: rgb(1, 1, 66)
+}
+*, *::after, *::before{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100dvh;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    text-align: center;
+
+}
+.cielo{
+    position: relative;
+    height: 70dvh;
+    border: 2px solid;
+    overflow: hidden;
+    margin: 20px;
+
+    .estrella{
+        position: absolute;
+        background-color: var(--color-texto);
+        aspect-ratio: 1;
+        width: 0.4rem;
+        border-radius: 50%;
+            animation: parpadeo 1s linear infinite alternate both;
+    }
+    .estrella:nth-of-type(even){
+        animation: parpadeo 1s linear 0.5s infinite alternate both;
+    }
+
+    .luna{
+        line-height: 1;
+        font-size: 50px;
+        position: absolute;
+        top: 5%;
+        right: 10%;
+
+        animation-name: giro;
+        animation-duration: 10s;
+        animation-direction:normal;
+        animation-iteration-count: infinite;
+        animation-timing-function: linear;
+
+    }
+    .plataforma{
+        position: absolute;
+
+        bottom: 0%;
+        left: 50%;
+        translate: -50%;
+        background-color: grey;
+        width: 10rem;
+        aspect-ratio: 10;
+    }
+    
+    .cohete{
+        position: absolute;
+        bottom: 5%;
+        left:50%;
+        translate: -50%;
+
+        font-size: 80px;
+        animation: despegar;
+        animation-duration: 3s;
+        animation-fill-mode: forwards;
+        animation-timing-function: ease-in;
+        animation-play-state: paused;
+        &::after{
+            position: absolute;
+            display: inline-block;
+            top: 80%;
+            left: 50%;
+            translate: -50%;
+
+            content:"🔥";       
+            font-size: 30px;
+            rotate: 180deg;
+            display: inline-block;
+
+            animation-name: palpito;
+            animation-duration: 0.2s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+       }
+    }
+    .nave{
+        display: inline-block;
+        rotate: -45deg;
+    }    
+}
+body:has(#tChkDespegar:checked) .cohete{
+    animation-play-state: running;
+}
+
+.carga{
+    position: relative;
+    border: solid 2px;
+    height: 1rem;
+    margin: 10px;
+}
+.barra{
+    position: absolute;
+    background-color: green;
+    width:0%;
+    height: 100%;
+    animation: carga 3s steps(10) forwards;
+    animation-play-state: paused;
+}
+
+body:has(#tChkDespegar:checked) .barra{
+    animation-play-state: running;
+}
+input{
+    display: none;
+}
+.boton{
+    display:inline-block;
+    border: solid 2px;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 12px;
+    
+}
+
+.boton::after{
+    content: "Despegar";
+}
+body:has(#tChkDespegar:checked) .boton{
+    background-color: red;
+}
+body:has(#tChkDespegar:checked) .boton::after{
+    content: "Pausar";
+}
+
+
+.mensaje{
+    animation: mensaje 1s linear 3s 1 normal both;
+    animation-play-state: paused;
+}
+
+body:has(#tChkDespegar:checked) .mensaje{
+    animation-play-state: running;
+}
+
+@keyframes mensaje{
+    from{
+        opacity: 0;
+        scale: 0.5;
+    }to{
+        opacity: 1;
+        scale: 1;
+    }
+}
+@keyframes parpadeo {
+    from{
+        opacity: 1;
+    }to{
+        opacity: 0.1;
+    }
+}
+
+@keyframes giro{
+    from{
+        rotate: 0deg;
+    }to{
+        rotate: 360deg;
+    }
+}
+@keyframes despegar{
+    from{
+        bottom: 5%;
+    }to{
+        bottom: 110%;
+    }
+}
+
+@keyframes palpito{
+    from{
+        scale: 1;
+    }to{
+        scale: 0.2;
+    }
+}
+
+@keyframes carga{
+    from{
+        width: 0%;
+    }to{
+        width: 100%;
+    }
+}
+
+
+
+

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preguntas frecuentes</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <h1>Preguntas frecuentes del examen</h1>
+
+    <input type="radio" name="tema" id="tRadClaro" checked>
+    <label for="tRadClaro" class="tema">Claro</label>
+    <input type="radio" name="tema" id="tRadOscuro">
+    <label for="tRadOscuro" class="tema">Oscuro</label>
+
+    <input type="checkbox" id="tChkTodas">
+    <label for="tChkTodas" class="todas"></label>
+
+    <section class="faq">
+        <div class="pregunta">
+            <input type="checkbox" id="tChkP1">
+            <label for="tChkP1">¿Cuánto dura el examen?</label>
+            <p>Dos horas para los cuatro ejercicios. Reparte bien el tiempo.</p>
+        </div>
+        <div class="pregunta">
+            <input type="checkbox" id="tChkP2">
+            <label for="tChkP2">¿Se puede usar JavaScript?</label>
+            <p>No. Todo se resuelve con HTML y CSS, como en la carpeta Repaso.</p>
+        </div>
+        <div class="pregunta">
+            <input type="checkbox" id="tChkP3">
+            <label for="tChkP3">¿Se puede modificar el HTML?</label>
+            <p>No. Solo se escribe en el style.css que viene enlazado.</p>
+        </div>
+        <div class="pregunta">
+            <input type="checkbox" id="tChkP4">
+            <label for="tChkP4">¿Qué temas entran?</label>
+            <p>Maquetación, ::before y ::after, animaciones y combinadores.</p>
+        </div>
+        <div class="pregunta">
+            <input type="checkbox" id="tChkP5">
+            <label for="tChkP5">¿Puedo consultar apuntes?</label>
+            <p>Pregúntalo al profesor antes de empezar.</p>
+        </div>
+    </section>
+
+    <p class="aviso">Pulsa una pregunta para ver su respuesta.</p>
+</body>
+</html>
