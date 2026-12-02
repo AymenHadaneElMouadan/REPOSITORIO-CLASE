@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="module" src="./login.js"></script>
+    <title>Document</title>
+
+    <style>
+        body{
+            height: 100dvh;
+            display: grid;
+            place-items: center;
+        }
+        form{
+            display: grid;
+            grid-template-columns: auto auto;
+            padding: 1rem;
+            gap: 1rem;
+        }
+
+        button{
+            column-span: 2;
+        }
+    </style>
+</head>
+<body>
+    <form action="./index.html" id="tFrmLogin" onsubmit="submitHandler(event)">
+        <label for="">Usuario:</label>
+        <input type="text" id="tTxtUsername" required value="sonia.silverado">
+
+        <label for="">Contraseña</label>
+        <input type="password" id="tPwdPassword" required value="s">
+
+        <button>Login</button>
+    </form>
+</body>
+</html>
