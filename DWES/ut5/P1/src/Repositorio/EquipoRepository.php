@@ -39,12 +39,22 @@ final class EquipoRepository
         // TODO 05. Buscar por ID y, si hay una fila, convertirla en un Equipo.
         $consulta = $this->pdo->prepare('SELECT codigo, nombre 
                                         FROM equipos e 
-                                        INNER JOIN categorias c ON c.codigo = e.categoria_codigo 
-                                        INNER JOIN ubicaciones u ON u.codigo = e.ubicacion_id 
+                                        JOIN categorias c ON c.codigo = e.categoria_codigo 
+                                        JOIN ubicaciones u ON u.codigo = e.ubicacion_id 
                                         WHERE id = :id');
         $consulta->execute(['id' => $id]);
 
-        return $consulta->fetch(PDO::FETCH_KEY_PAIR);
+        $equipo = $consulta->fetch();
+        if($equipo === false)
+                return null;
+        return new Equipo(
+            (int) $equipo['id'],
+            $equipo['equipo_nombre'],
+            $equipo['categoria_condigo'],
+            $equipo['categoria_nombre'],
+            $equipo['ubicacion_nombre'],
+            $equipo['observaciones']
+        );
     }
 
 }
