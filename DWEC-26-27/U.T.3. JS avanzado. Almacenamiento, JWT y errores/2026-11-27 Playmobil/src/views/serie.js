@@ -1,92 +1,68 @@
-export class PlaymobilService {
-    static URL_BASE = 'http://192.168.2.5:8082/api/';
+import { PlaymobilService } from '../services/playmobil-service.js';
 
-    /**
-     * Devueve las series de Playmobil
-     * @param {string} token 
-     * @returns {Array<{uuid: string, denomination: string}>}
-     */
-    async retrieveSeries(token, id) {
-        const url = PlaymobilService.URL_BASE + 'series';
+const service = new PlaymobilService();
+const token = window.localStorage.getItem('token-playmobil');
+const params = new URLSearchParams(window.location.search);
+let selectedSerieId = params.get('serie');
 
-        // Comprueba si el servidor está encendido
-        let response;
-        try {
-            const headers = new Headers();
-            headers.append('Authorization', `Bearer ${token}`);
-            headers.append('Content-Type', 'application/x-www-form-urlencoded');
+const seriesTableBody = document.querySelector('#tTabSeries tbody');
+const serieHeader = document.querySelector('#tHeaSerie');
+const serieParagraph = document.querySelector('#tParSerie');
+const serieImage = document.querySelector('#tImgSerie');
+const boxesButton = document.querySelector('#tButBoxes');
 
-            response = await fetch(url, {
-                method: 'get',
-                headers
-            });
-        } catch (error) {
-            throw new Error(`Cannot retrieve series: ${error}`);
-        }
+setup();
 
-        // Comprueba si el fetch fue correcto
-        if (!response.ok) {
-            throw new Error(`Cannot retrieve series: [${response.status} ${response.statusText}]`);
-        }
-
-        // Comprueba si estoy recibiendo JSON
-        let data;
-        try {
-            data = await response.json();
-        } catch (error) {
-            throw new Error(`Cannot retrieve series: ${error}`);
-        }
-
-        // Comprueba si el data es correcto
-        if (!data.ok) {
-            throw new Error(`Cannot retrieve series: ${data.message}`);
-        }
-
-        return data.series;
+async function setup() {
+    if (!token) {
+        window.location.href = './login.html';
+        return;
     }
 
-    /**
-     * Devueve las series de Playmobil
-     * @param {string} token 
-     * @returns {Array<{uuid: string, denomination: string}>}
-     */
-    async retrieveSeriesById(token, id) {
-        const url = PlaymobilService.URL_BASE + 'serie/' + id;
+    try {
+        const series = await service.retrieveSeries(token);
+        renderSeries(series);
 
-        // Comprueba si el servidor está encendido
-
-        let response;
-        try {
-            const headers = new Headers();
-            headers.append('Authorization', `Bearer ${token}`);
-            headers.append('Content-Type', 'application/x-www-form-urlencoded');
-
-            response = await fetch(url, {
-                method: 'get',
-                headers
-            });
-        } catch (error) {
-            throw new Error(`Cannot retrieve series: ${error}`);
+        if (selectedSerieId) {
+            await loadSerie(selectedSerieId);
+        } else if (series.length > 0) {
+            selectedSerieId = series[0].uuid;
+            await loadSerie(selectedSerieId);
         }
 
-        // Comprueba si el fetch fue correcto
-        if (!response.ok) {
-            throw new Error(`Cannot retrieve series: [${response.status} ${response.statusText}]`);
-        }
+        boxesButton.addEventListener('click', () => {
+            if (!selectedSerieId) return;
+            window.location.href = `./boxes.html?serie=${encodeURIComponent(selectedSerieId)}`;
+        });
+    } catch (error) {
+        alert(`Error cargando series: ${error.message}`);
+    }
+}
 
-        // Comprueba si estoy recibiendo JSON
-        let data;
-        try {
-            data = await response.json();
-        } catch (error) {
-            throw new Error(`Cannot retrieve series: ${error}`);
-        }
+function renderSeries(series) {
+    seriesTableBody.innerHTML = '';
+    series.forEach((serie) => {
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.textContent = serie.denomination;
+        cell.style.cursor = 'pointer';
+        cell.addEventListener('click', async () => {
+            selectedSerieId = serie.uuid;
+            await loadSerie(serie.uuid);
+        });
+        row.appendChild(cell);
+        seriesTableBody.appendChild(row);
+    });
+}
 
-        // Comprueba si el data es correcto
-        if (!data.ok) {
-            throw new Error(`Cannot retrieve series: ${data.message}`);
-        }
-
-        return data.series;
+async function loadSerie(serieId) {
+    try {
+        const serie = await service.retrieveSeriesById(token, serieId);
+        serieHeader.textContent = serie.denomination ?? '';
+        serieParagraph.textContent = serie.description ?? '';
+        serieImage.src = serie.image ? `http://localhost:8082/assets/${serie.image}` : '';
+        serieImage.alt = serie.denomination ?? 'Serie';
+    } catch (error) {
+        alert(`Error cargando la serie: ${error.message}`);
     }
 }

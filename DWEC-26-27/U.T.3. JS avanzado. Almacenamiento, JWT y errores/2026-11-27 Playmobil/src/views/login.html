@@ -20,19 +20,19 @@
         }
 
         button{
-            column-span: 2;
+            grid-column: span 2;
         }
     </style>
 </head>
 <body>
-    <form action="./index.html" id="tFrmLogin" onsubmit="submitHandler(event)">
-        <label for="">Usuario:</label>
-        <input type="text" id="tTxtUsername" required value="sonia.silverado">
+    <form id="tFrmLogin">
+        <label for="tTxtUsername">Usuario:</label>
+        <input type="text" id="tTxtUsername" name="username" required value="sonia.silverado">
 
-        <label for="">Contraseña</label>
-        <input type="password" id="tPwdPassword" required value="s">
+        <label for="tPwdPassword">Contraseña</label>
+        <input type="password" id="tPwdPassword" name="password" required value="s">
 
-        <button>Login</button>
+        <button type="submit">Login</button>
     </form>
 </body>
 </html>

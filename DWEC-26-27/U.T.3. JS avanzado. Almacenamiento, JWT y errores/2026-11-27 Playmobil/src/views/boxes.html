@@ -4,19 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <script type="module" src="./boces.js"></script>
+    <script type="module" src="./boxes.js"></script>
+
+    <style>
+        section{
+            display: flex;
+            gap: 25px;
+        }
+        article{
+            border: solid;
+            img{
+                height: 100px;
+            }
+        }
+    </style>
 </head>
 <body>
     <header>
         <div>Tienda Playmobil</div>
     </header>   
     <main>
-        <section id="tSctBoxes">
-            <article id="tArtCastillo">
-                <header>Denominacion</header>
-                <img src="" alt="">
-            </article>
-        </section>
+        <header id="tHeaSerie">Cargando serie...</header>
+        <section id="tSctBoxes"></section>
+
+        <div style="border: solid; min-height: 100px;">
+            <div id="tDivDescription"></div>
+            <button id="tButGoToFiguras">Elija una caja</button>
+        </div>
     </main>
 </body>
 </html>

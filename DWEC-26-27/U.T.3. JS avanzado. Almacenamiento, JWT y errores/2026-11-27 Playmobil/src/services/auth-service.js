@@ -1,20 +1,23 @@
 export class AuthService {
-   async validateUser(username, password) {
-        // POST
-        const url = 'http://192.168.2.5:7081/api/login_user';
+    static URL = 'http://localhost:8081/api/login_user';
 
+    async validateUser(username, password) {
         let response;
         try {
-            response = await fetch(url, {
-                method: 'post',
+            const body = new URLSearchParams();
+            body.append('username', username);
+            body.append('password', password);
+
+            response = await fetch(AuthService.URL, {
+                method: 'POST',
                 headers: {
-                    'content-type': 'application/json',
-                    'accept': 'application/json'
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'Accept': 'application/json'
                 },
-                body: JSON.stringify({ username, password })
+                body
             });
         } catch (error) {
-            throw new Error(`Cannot validate user: ${error}`);
+            throw new Error(`Cannot validate user: ${error.message}`);
         }
 
         // Comprueba si el fetch fue correcto
@@ -22,20 +25,17 @@ export class AuthService {
             throw new Error(`Cannot validate user: [${response.status} ${response.statusText}]`);
         }
 
-        // Comprueba si estoy recibiendo JSON
         let data;
         try {
             data = await response.json();
         } catch (error) {
-            throw new Error(`Cannot validate user: ${error}`);
+            throw new Error(`Cannot validate user: invalid JSON response`);
         }
 
-        // Comprueba si el data es correcto
-        if (!data.ok) {
-            throw new Error(`Cannot validate user: ${data.message}`);
+        if (!response.ok || !data.ok) {
+            throw new Error(`Cannot validate user: ${data.message ?? `${response.status} ${response.statusText}`}`);
         }
 
         return data.accessToken;
-
     }
 }

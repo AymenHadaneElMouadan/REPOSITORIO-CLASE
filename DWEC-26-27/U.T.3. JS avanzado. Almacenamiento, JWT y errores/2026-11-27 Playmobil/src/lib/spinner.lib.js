@@ -35,7 +35,7 @@ const template = `
 
     <div id="tDlgSpinner" class="container-spinner">
         <div class="spinner"></div>
-    </div id="">
+    </div>
 `;
 
 export function openSpinner() {
@@ -46,5 +46,8 @@ export function openSpinner() {
 }
 
 export function closeSpinner() {
-    document.body.removeChild(document.querySelector('#tDivContainerSpinner'));
+    const nDivContainer = document.querySelector('#tDivContainerSpinner');
+    if (nDivContainer) {
+        nDivContainer.remove();
+    }
 }
