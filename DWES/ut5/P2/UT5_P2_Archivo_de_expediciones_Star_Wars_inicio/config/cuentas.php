@@ -8,10 +8,10 @@ use Archivo\Seguridad\Sesion;
 return [
     'lector' => [
         'rol' => Sesion::LECTOR,
-        'hash' => '$2y$12$jpC2ZmrztSCPsVWtmKFo1eBBa4A7k1FYC0NorVZ/MZJAE8uPfP0F6',
+        'hash' => '$2y$12$Y1vJDlpGxn6yrNp7P7FgV.WvgvYG6RV8yVz8Vug.11M3tJK0NCvr.',
     ],
     'gestor' => [
         'rol' => Sesion::GESTOR,
-        'hash' => '$2y$12$jpC2ZmrztSCPsVWtmKFo1eBBa4A7k1FYC0NorVZ/MZJAE8uPfP0F6',
+        'hash' => '$2y$12$Y1vJDlpGxn6yrNp7P7FgV.WvgvYG6RV8yVz8Vug.11M3tJK0NCvr.',
     ],
 ];

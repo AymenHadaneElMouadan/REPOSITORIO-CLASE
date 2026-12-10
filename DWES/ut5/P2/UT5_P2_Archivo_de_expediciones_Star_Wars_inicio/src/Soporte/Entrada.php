@@ -22,6 +22,5 @@ final class Entrada{
 
     public static function fecha(mixed $valor): ?string {
         $validar = filter_var($valor);
-        
     }
 }
