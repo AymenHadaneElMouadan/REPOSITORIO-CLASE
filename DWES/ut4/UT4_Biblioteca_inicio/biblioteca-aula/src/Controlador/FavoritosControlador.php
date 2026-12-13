@@ -23,7 +23,7 @@ final class FavoritosControlador extends Controlador
             exit;
         }
 
-        if ($this->app['catalogo']->buscarPorId($id) === null) {
+        if ($this->app['libros']->buscarPorId($id) === null) {
             http_response_code(404);
             exit;
         }

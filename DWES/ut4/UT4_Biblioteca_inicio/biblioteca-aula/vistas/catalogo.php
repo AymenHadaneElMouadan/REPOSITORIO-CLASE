@@ -45,6 +45,12 @@
                     <button>Añadir a favoritos</button>
                 </form>
             <?php endif; ?>
+            <?php if ($usuarioActual?->puedeGestionarLibros()): ?>
+                <form method="post" action="libro-eliminar.php">
+                    <input type="hidden" name="id" value="<?= $libro->id ?>">
+                    <button type="submit">Eliminar</button>
+                </form>
+            <?php endif; ?>
         <?php endforeach; ?>
     </ul>
 <?php endif; ?>

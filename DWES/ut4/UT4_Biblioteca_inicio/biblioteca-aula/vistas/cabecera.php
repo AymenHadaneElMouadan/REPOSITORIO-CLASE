@@ -25,6 +25,7 @@
                 <a href="edicion.php">Gestión</a>                          
             <?php endif;?>                                                  
         <?php endif; ?>
+            <a href="libros.php">Creación de libros</a>
     </nav>
 </header>
 <?php if($aviso !== null):?>
