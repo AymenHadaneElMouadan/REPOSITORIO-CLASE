@@ -22,7 +22,7 @@ final class LibroControlador extends Controlador{
                 $error = 'Error en titulo';
             } else {
                 try {
-                    $auth = new AuthService($this->app['usuarios']);
+                    $auth = new LibroService($this->app['usuarios']);
                     $auth->registrar($titulo);
                     $_SESSION['flash'] = 'Libro';
                     redirigir('index.php');

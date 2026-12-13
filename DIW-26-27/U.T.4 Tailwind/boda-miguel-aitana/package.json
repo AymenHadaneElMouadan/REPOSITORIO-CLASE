@@ -1,0 +1,14 @@
+{
+  "name": "boda-miguel-aitana",
+  "version": "1.0.0",
+  "description": "Invitacion de boda de Miguel y Aitana",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./src/output.css",
+    "watch": "tailwindcss -i ./src/input.css -o ./src/output.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
