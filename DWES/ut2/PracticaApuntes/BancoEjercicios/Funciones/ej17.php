@@ -1,21 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 $codigo = 'LIB-2026-0042';
 
-$inicio = substr($codigo, 0, 3);
+echo substr($codigo, 0, 3) . PHP_EOL;
+echo substr($codigo, -4) . PHP_EOL;
 
-$digitos = substr(10, 13);
+echo mb_substr('Drácula', 0, 3, 'UTF-8') . PHP_EOL;
+echo substr('Drácula', 0, 3) . PHP_EOL;
 
-echo "Inicio: $inicio Digitos: $digitos \n";
-
-
-$dracula = 'Drácula';
-
-$caracteres = mb_substr($dracula, 0, 3, 'UTF-8');
-
-echo "3 primeros caracteres $caracteres";
-
-// Es preferible la version mb_ ya que en casos donde se 
-// utlicen caracteres unicos del español (en este caso la tilde en la primera a)
-// no ocurrira ningun error.
-
+echo 'mb_substr cuenta caracteres; substr cuenta bytes y puede cortar la á por la mitad.' . PHP_EOL;

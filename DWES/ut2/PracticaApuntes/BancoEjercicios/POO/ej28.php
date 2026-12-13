@@ -1,10 +1,6 @@
 <?php
-$datos = [
- 'titulo' => 'Dune',
- 'autor' => 'Frank Herbert',
- 'paginas' => 412,
- 'disponible' => true,
-];
+
+declare(strict_types=1);
 
 final class Libro
 {
@@ -22,9 +18,16 @@ final class Libro
     }
 }
 
-$libro = new Libro('Dune', 'Frank Herbert', 412, true);
+$datos = [
+    'titulo' => 'Dune',
+    'autor' => 'Frank Herbert',
+    'paginas' => 412,
+    'disponible' => true,
+];
 
-echo ($libro->titulo);
-echo ($libro->autor);
-echo ($libro->paginas);
-var_dump($libro->disponible);
+$libro = new Libro($datos['titulo'], $datos['autor'], $datos['paginas'], $datos['disponible']);
+
+echo $libro->titulo . PHP_EOL;
+echo $libro->autor . PHP_EOL;
+echo $libro->paginas . PHP_EOL;
+echo ($libro->disponible ? 'Disponible' : 'Prestado') . PHP_EOL;

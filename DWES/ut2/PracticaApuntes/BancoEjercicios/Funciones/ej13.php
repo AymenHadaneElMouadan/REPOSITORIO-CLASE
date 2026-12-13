@@ -1,19 +1,12 @@
 <?php
-$generos = ['terror','fantasia','terror','fantasia'];
 
-$unicos = array_unique($generos);
+declare(strict_types=1);
 
-foreach($unicos as $unico){
-    echo "[$unico] ";
-}
+$generos = ['terror', 'ciencia', 'terror', 'fantasia', 'ciencia'];
+print_r(array_unique($generos));
 
-echo " ";
+$claves = ['titulo', 'autor', 'paginas'];
+$valores = ['Dune', 'Frank Herbert', 412];
+print_r(array_combine($claves, $valores));
 
-$claves = ['titulo', 'autor'];
-$valores = ['La Celestina', 'Lorca'];
-
-$arrayCombinado = array_combine($claves, $valores);
-
-foreach($arrayCombinado as $ar){
-    echo "[$ar]";
-}
+echo 'Ambos arrays deben tener el mismo número de elementos.' . PHP_EOL;

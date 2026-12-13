@@ -1,12 +1,25 @@
 <?php
-final class Libro2
+
+declare(strict_types=1);
+
+final class Libro
 {
-    public string $titulo; //Al no estar inicializada, si se quisiera leer el titulo justo despues de crear el objeto saltaria un error.
-    public int $paginas = 0; //Variable incializada
-    public bool $disponible = true; //Variable inicializada
-    
+    public string $titulo;
+    public int $paginas = 0;
+    public bool $disponible = true;
 }
-$libro = new Libro2('Solaris', 216);
 
-//Una clase hija que use extends Libro seria rechazada debido a que la clase es final
+$libro = new Libro();
 
+try {
+    echo $libro->titulo . PHP_EOL;
+} catch (Error $e) {
+    echo 'Error: ' . $e->getMessage() . PHP_EOL;
+}
+
+$libro->titulo = 'Solaris';
+$libro->paginas = 216;
+
+echo $libro->titulo . PHP_EOL;
+echo $libro->paginas . PHP_EOL;
+var_dump($libro->disponible);

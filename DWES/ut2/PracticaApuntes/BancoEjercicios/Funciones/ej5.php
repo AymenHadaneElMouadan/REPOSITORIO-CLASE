@@ -1,22 +1,12 @@
 <?php
 
-require_once __DIR__ . '/../BancoEjercicios/datos.php';
+declare(strict_types=1);
 
-$descripciones = array_map(
-    fn (array $libros): string => "{$libros['titulo']} - {$libros['paginas']}",
-    $libros,
+require __DIR__ . '/datos.php';
+
+$textos = array_map(
+    fn (array $libro): string => "{$libro['titulo']} - {$libro['paginas']} páginas",
+    $libros
 );
 
-foreach($descripciones as $descripcion){
-    echo $descripcion;
-}
-
-$nuevos = array_map(
-        fn(array $libros): array =>[
-        ...$libros,
-        'descripcion' => $descripciones
-        ],
-        $libros,
-);
-
-
+print_r($textos);

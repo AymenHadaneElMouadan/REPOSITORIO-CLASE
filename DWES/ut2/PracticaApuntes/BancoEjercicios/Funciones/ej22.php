@@ -1,10 +1,16 @@
 <?php
-function sumarPaginas(int ...$paginas): int{
+
+declare(strict_types=1);
+
+function sumarPaginas(int ...$paginas): int
+{
     return array_sum($paginas);
 }
 
-$paginas = [333, 444, 555];
+$paginas = [412, 418, 328];
 
-echo sumarPaginas(...$paginas)."\n";
+$conUnpacking = sumarPaginas(...$paginas);
+$unoAUno = sumarPaginas(412, 418, 328);
 
-echo sumarPaginas(333, 444, 555);
+echo "$conUnpacking - $unoAUno" . PHP_EOL;
+var_dump($conUnpacking === $unoAUno);

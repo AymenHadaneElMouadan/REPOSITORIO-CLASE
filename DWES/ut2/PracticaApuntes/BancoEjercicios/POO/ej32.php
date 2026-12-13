@@ -1,26 +1,28 @@
 <?php
 
-final class Libro{
-    public string $titulo;
-    public int $paginas;
+declare(strict_types=1);
 
-    public function __construct(string $titulo, int $paginas)
+final class Libro
+{
+    public function __construct(
+        public string $titulo,
+        public int $paginas,
+    ) {}
+
+    public function ficha(): string
     {
-        $this->titulo = $titulo;
-        $this->paginas = $paginas;
-    } 
-    public function ficha(): string{
-        $textoConFromato = "$this->titulo - $this->paginas";
-        return $textoConFromato;
+        return "{$this->titulo} - {$this->paginas} páginas";
     }
 
-    public function mostrarFicha(string $fichaCompleta): void{
-        echo $fichaCompleta;
+    public function mostrarFicha(): void
+    {
+        echo $this->ficha() . PHP_EOL;
     }
 }
 
-$dune = new Libro('Dune', 412);
-$fichaCompleta = $dune->ficha();
-$dune->mostrarFicha($fichaCompleta);
+$libro = new Libro('Dune', 412);
 
-//Return permite guardar el texto dentro de una variable para luego volver a utilizarla
+$ficha = $libro->ficha();
+echo "Ficha: $ficha" . PHP_EOL;
+
+$libro->mostrarFicha();

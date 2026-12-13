@@ -1,10 +1,7 @@
 <?php
 
-$texto = 'E j           
-e        mp l
+declare(strict_types=1);
 
-o';
+$texto = "Desarrollo   Web\t\tcon\n\nPHP";
 
-$normalizacion = preg_replace('/\s+/',' ',$texto);
-
-echo "$normalizacion";
+echo preg_replace('/\s+/', ' ', $texto) . PHP_EOL;

@@ -1,15 +1,15 @@
 <?php
-$libros = [
-    "Cien años de soledad"     => 5,
-    "Don Quijote de la Mancha" => 3,
-    "1984"                     => 0,
-    "El principito"            => 0,
-    "La sombra del viento"     => 4,
+
+declare(strict_types=1);
+
+$ejemplares = [
+    'Dune' => 3,
+    'Drácula' => 0,
+    '1984' => 0,
 ];
 
-$clave = array_find_key(
-    $libros,
-    fn(int $n): bool =>$n === 0
-);
+$titulo = array_find_key($ejemplares, fn (int $n): bool => $n === 0);
+var_dump($titulo);
 
-echo $clave;
+$conStock = ['Dune' => 3, '1984' => 2];
+var_dump(array_find_key($conStock, fn (int $n): bool => $n === 0));

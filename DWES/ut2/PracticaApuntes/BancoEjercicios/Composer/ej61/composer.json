@@ -1,0 +1,12 @@
+{
+    "name": "daw/ej61",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "scripts": {
+        "catalogo": "@php public/index.php"
+    }
+}

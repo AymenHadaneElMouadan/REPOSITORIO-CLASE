@@ -1,15 +1,13 @@
 <?php
 
-$texto = ' DRÁCULA ';
+declare(strict_types=1);
 
-$texto = trim($texto);
+$texto = '  DRÁCULA  ';
 
-echo "$texto \n";
+$recortado = trim($texto);
+echo "[$recortado]" . PHP_EOL;
 
-$texto = mb_strtolower($texto, 'UTF-8');
+$minusculas = mb_strtolower($recortado, 'UTF-8');
+echo "[$minusculas]" . PHP_EOL;
 
-echo "$texto \n";
-
-$longitud = mb_strlen($texto, 'UTF-8');
-
-echo $longitud;
+echo mb_strlen($minusculas, 'UTF-8') . PHP_EOL;

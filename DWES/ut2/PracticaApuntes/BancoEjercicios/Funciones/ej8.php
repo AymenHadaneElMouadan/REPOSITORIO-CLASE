@@ -1,10 +1,15 @@
 <?php
 
-require_once __DIR__ . '/../BancoEjercicios/datos.php';
+declare(strict_types=1);
 
-$libro = array_find(
-    $libros,
-    fn(array $libro): bool => $libro['id'] === 3,
-);
+require __DIR__ . '/datos.php';
 
-echo $libro;
+$libro = array_find($libros, fn (array $l): bool => $l['id'] === 3);
+echo $libro !== null ? $libro['titulo'] : 'No encontrado';
+echo PHP_EOL;
+
+$libro = array_find($libros, fn (array $l): bool => $l['id'] === 99);
+echo $libro !== null ? $libro['titulo'] : 'No encontrado';
+echo PHP_EOL;
+
+echo 'array_find devuelve el primer elemento o null; array_filter devuelve un array con todos los que cumplen.' . PHP_EOL;

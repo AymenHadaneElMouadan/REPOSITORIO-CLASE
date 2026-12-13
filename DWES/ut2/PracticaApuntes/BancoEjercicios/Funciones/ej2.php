@@ -1,12 +1,11 @@
 <?php
 
-$iva = 0.21;
+declare(strict_types=1);
 
-$f = function(float $precio) use ($iva): float{
+$iva = 0.04;
 
-return ($precio) + ($precio * $iva);
+$precioFinal = function (float $precio) use ($iva): float {
+    return $precio * (1 + $iva);
 };
 
-$total = $f(100);
-
-echo $total;
+echo 'Precio final: ' . $precioFinal(100.0) . PHP_EOL;

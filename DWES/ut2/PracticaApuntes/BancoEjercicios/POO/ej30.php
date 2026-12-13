@@ -1,18 +1,23 @@
 <?php
+
+declare(strict_types=1);
+
 final class Libro
 {
-    public string $titulo;
-    public bool $disponible;
     public function __construct(
-    string $titulo, bool $disponible = true
-    ) {
-        $this->titulo = $titulo;
-        $this->disponible = $disponible;
-    }
+        public string $titulo,
+        public bool $disponible = true,
+    ) {}
 }
 
-$dune = new Libro('Dune'); //Este objeto es el que esta utilizando el valor por defecto de disponible.
+$dune = new Libro('Dune');
+$solaris = new Libro('Solaris', false);
 
-$solaris = new Libro ('Solaris', false);
+var_dump($dune);
+var_dump($solaris);
 
-//Si se instancia un libro que no contenga un titulo, se produciria el error (ArgumentCountError), debido a que no se estan instanciando los valores necesarios para el objeto.
+try {
+    $vacio = new Libro();
+} catch (ArgumentCountError $e) {
+    echo 'ArgumentCountError: ' . $e->getMessage() . PHP_EOL;
+}

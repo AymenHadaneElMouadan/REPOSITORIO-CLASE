@@ -1,17 +1,8 @@
 <?php
-$paginas = [412, 1504, 328, 96, 864];
 
-$hayMuchasPaginas = array_any(
-    $paginas,
-    fn(int $p): bool => $p > 1000,
-);
+declare(strict_types=1);
 
-echo $hayMuchasPaginas;
+$paginas = [412, 418, 328, 1504];
 
-
-$todosMasQueCero = array_all(
-    $paginas,
-    fn(int $p) : bool => $p > 0,
-);
-
-echo $todosMasQueCero;
+var_dump(array_any($paginas, fn (int $p): bool => $p > 1000));
+var_dump(array_all($paginas, fn (int $p): bool => $p > 0));

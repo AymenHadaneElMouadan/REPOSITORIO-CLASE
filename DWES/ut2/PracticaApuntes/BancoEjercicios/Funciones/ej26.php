@@ -1,18 +1,17 @@
 <?php
-function mostrar(mixed $valor): string{
-    if(is_bool($valor)){
-        return $valor ? 'true' : 'false';
+
+declare(strict_types=1);
+
+function mostrar(mixed $valor): string
+{
+    if (is_bool($valor)) {
+        return $valor ? 'sí' : 'no';
     }
-    
+
     return (string) $valor;
 }
 
-echo mostrar(true)."\n";
-
-echo mostrar(42)."\n";
-
-echo mostrar('Dune')."\n";
-
-
-// No debe sustituirlo ya que al permitir cualquier tipo de dato, puede generar errores 
-//en el codigo si se requiere de un tipo de dato específico
+echo mostrar(true) . PHP_EOL;
+echo mostrar(42) . PHP_EOL;
+echo mostrar('Dune') . PHP_EOL;
+echo 'mixed desactiva la comprobación de tipos; si el tipo se conoce conviene declararlo.' . PHP_EOL;

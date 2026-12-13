@@ -1,0 +1,9 @@
+{
+    "name": "daw/ej56",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}

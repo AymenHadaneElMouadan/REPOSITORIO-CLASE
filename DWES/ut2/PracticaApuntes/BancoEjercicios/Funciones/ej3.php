@@ -1,9 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 $factor = 3;
 
-$doble = fn(int $n): int => $n * $factor;
+$multiplicarClosure = function (int $n) use ($factor): int {
+    return $n * $factor;
+};
 
-// Se captura automaticamente el valor $factor
+$multiplicar = fn (int $n): int => $n * $factor;
 
-echo $doble(2);
+echo $multiplicarClosure(7) . PHP_EOL;
+echo $multiplicar(7) . PHP_EOL;
+echo 'La arrow function captura $factor automáticamente por valor.' . PHP_EOL;

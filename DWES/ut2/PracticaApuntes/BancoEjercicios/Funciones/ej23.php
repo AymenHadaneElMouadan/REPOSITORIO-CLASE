@@ -1,12 +1,10 @@
 <?php
 
-function ficha(string $titulo, string $autor): string{
-    return "$titulo $autor";
+declare(strict_types=1);
+
+function ficha(string $titulo, string $autor): string
+{
+    return "$titulo, de $autor";
 }
 
-$argumento = ficha(
-    autor: 'Lorca',
-    titulo: 'La Casa De Bernarda Alba',
-);
-
-echo $argumento;
+echo ficha(autor: 'Frank Herbert', titulo: 'Dune') . PHP_EOL;

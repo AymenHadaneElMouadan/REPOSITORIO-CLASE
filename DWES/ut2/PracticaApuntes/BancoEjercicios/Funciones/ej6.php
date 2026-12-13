@@ -1,9 +1,17 @@
 <?php
 
-require_once __DIR__ . '/../BancoEjercicios/datos.php';
+declare(strict_types=1);
 
-$suma = array_reduce(
+require __DIR__ . '/datos.php';
+
+$total = array_reduce(
     $libros,
-    fn(int $total, array $libros): int => $total + $libros['paginas'],
-    0,
+    function (int $acumulador, array $libro): int {
+        $nuevo = $acumulador + $libro['paginas'];
+        echo "$acumulador + {$libro['paginas']} = $nuevo" . PHP_EOL;
+        return $nuevo;
+    },
+    0
 );
+
+echo "Total de páginas: $total" . PHP_EOL;

@@ -1,30 +1,18 @@
 <?php
 
-$codigo1 = 'LIB-2026-0042';
+declare(strict_types=1);
 
-$validez = preg_match(
-    '/^LIB-\d{4}-\d{4}$/',
-    $codigo1,
-);
+$patron = '/^LIB-\d{4}-\d{4}$/';
+$codigos = ['LIB-2026-0042', 'LIB-26-0042', 'lib-2026-0042'];
 
-var_dump($validez);
+foreach ($codigos as $codigo) {
+    $resultado = preg_match($patron, $codigo);
 
-
-$codigo2 = 'LIB-20326-0042';
-
-$validez = preg_match(
-    '/^LIB-\d{4}-\d{4}$/',
-    $codigo2,
-);
-
-var_dump($validez);
-
-
-$codigo3 = 'LIB-2026-00442';
-
-$validez = preg_match(
-    '/^LIB-\d{4}-\d{4}$/',
-    $codigo3,
-);
-
-var_dump($validez);
+    if ($resultado === 1) {
+        echo "$codigo: válido" . PHP_EOL;
+    } elseif ($resultado === 0) {
+        echo "$codigo: inválido" . PHP_EOL;
+    } else {
+        echo "$codigo: error en el patrón" . PHP_EOL;
+    }
+}
