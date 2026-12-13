@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="module" src="index.js"></script>
+    <title>Red de Bibliotecas 📚</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #tParMensaje {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Red de Bibliotecas Municipales 📚</h1>
+    </header>
+
+    <main>
+        <h2>Acceso de lectores</h2>
+
+        <label for="tTxtUsuario">Usuario: </label>
+        <input id="tTxtUsuario" type="text" value="marta.lopez">
+
+        <label for="tPwdClave">Contraseña: </label>
+        <input id="tPwdClave" type="password" value="ml">
+
+        <button id="tButEntrar" type="button">Entrar</button>
+
+        <p id="tParMensaje"></p>
+    </main>
+</body>
+
+</html>

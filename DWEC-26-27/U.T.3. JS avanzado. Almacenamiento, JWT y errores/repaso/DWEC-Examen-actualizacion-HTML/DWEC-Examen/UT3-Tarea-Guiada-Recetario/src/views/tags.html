@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etiquetas - Recetario Arcas</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./tags.js"></script>
+</head>
+<body>
+    <header class="header-app">
+        <a class="title-app" href="./index.html">Recetario Arcas</a>
+        <nav>
+            <ul>
+                <li><a href="./index.html">Inicio</a></li>
+                <li><a href="./tags.html">Etiquetas</a></li>
+                <li><a href="./favorites.html">Favoritas</a></li>
+            </ul>
+        </nav>
+        <span id="tSpnFavorites" data-quantity="0" title="Recetas favoritas">⭐</span>
+        <div class="user">
+            <img id="tImgUser" alt="" hidden>
+            <span id="tSpnUser"></span>
+            <button type="button" id="tButLogin">Iniciar sesión</button>
+        </div>
+    </header>
+
+    <main class="main-app">
+        <h1>Etiquetas de recetas</h1>
+        <p id="tParMessage" class="message" hidden></p>
+
+        <div class="container-split">
+            <table id="tTabTags">
+                <thead>
+                    <tr>
+                        <th>Etiqueta</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <article id="tArtTag" class="card-detail" hidden>
+                <h2 id="tH2Tag"></h2>
+                <p id="tParTotal"></p>
+                <img id="tImgTag" alt="">
+            </article>
+        </div>
+
+        <button type="button" class="btn" id="tButRecipes" disabled>Ver recetas de la etiqueta</button>
+    </main>
+</body>
+</html>

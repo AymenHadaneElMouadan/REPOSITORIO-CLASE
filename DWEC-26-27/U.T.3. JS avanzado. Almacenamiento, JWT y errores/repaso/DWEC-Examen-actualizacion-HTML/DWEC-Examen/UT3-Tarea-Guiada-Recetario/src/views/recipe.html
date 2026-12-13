@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receta - Recetario Arcas</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./recipe.js"></script>
+</head>
+<body>
+    <header class="header-app">
+        <a class="title-app" href="./index.html">Recetario Arcas</a>
+        <nav>
+            <ul>
+                <li><a href="./index.html">Inicio</a></li>
+                <li><a href="./tags.html">Etiquetas</a></li>
+                <li><a href="./favorites.html">Favoritas</a></li>
+            </ul>
+        </nav>
+        <span id="tSpnFavorites" data-quantity="0" title="Recetas favoritas">⭐</span>
+        <div class="user">
+            <img id="tImgUser" alt="" hidden>
+            <span id="tSpnUser"></span>
+            <button type="button" id="tButLogin">Iniciar sesión</button>
+        </div>
+    </header>
+
+    <main class="main-app">
+        <p id="tParMessage" class="message" hidden></p>
+
+        <article id="tArtRecipe" class="card-detail" hidden>
+            <h1 id="tH1Recipe"></h1>
+            <img id="tImgRecipe" alt="">
+            <p>Cocina: <span id="tSpnCuisine"></span></p>
+            <p>Dificultad: <span id="tSpnDifficulty"></span></p>
+            <p>Tiempo total: <span id="tSpnTime"></span> minutos</p>
+            <button type="button" class="btn" id="tButFavorite">☆ Añadir a favoritas</button>
+        </article>
+
+        <div class="container-split">
+            <section>
+                <h2>Ingredientes</h2>
+                <table id="tTabIngredients">
+                    <thead>
+                        <tr>
+                            <th>Nº</th>
+                            <th>Ingrediente</th>
+                            <th>Lo tengo</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <section>
+                <h2>Instrucciones</h2>
+                <ol id="tOlInstructions"></ol>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

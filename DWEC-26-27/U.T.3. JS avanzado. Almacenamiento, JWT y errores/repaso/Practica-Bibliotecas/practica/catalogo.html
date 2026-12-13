@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="module" src="catalogo.js"></script>
+    <title>Red de Bibliotecas 📚</title>
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; }
+        #tSctLibros { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+        #tSctLibros article { border: solid 1px gray; padding: 6px; cursor: pointer; }
+        #tSctLibros article img { width: 100%; }
+        #tSctLibros article.seleccionado { outline: solid 4px orange; }
+        .mensaje-error { color: red; }
+        .mensaje-info { color: blue; }
+    </style>
+</head>
+
+<body>
+    <header style="display: flex; align-items: center; gap: 20px">
+        <h1>Red de Bibliotecas 📚</h1>
+        <span id="tSpanUsuario"></span>
+        <button id="tButSalir" type="button">Cerrar sesión</button>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="./seleccionar_biblioteca.html">Bibliotecas</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h2>Catálogo de la <span id="tSpanBiblioteca"></span></h2>
+
+        <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap">
+            <label for="tSelGenero">Género:</label>
+            <select id="tSelGenero">
+                <option value="">Todos los géneros</option>
+            </select>
+
+            <span>Ordenar por:</span>
+            <input type="radio" name="orden" id="tRadTitulo" value="titulo" checked>
+            <label for="tRadTitulo">Título</label>
+            <input type="radio" name="orden" id="tRadAnio" value="anio">
+            <label for="tRadAnio">Año (más reciente primero)</label>
+            <input type="radio" name="orden" id="tRadPaginas" value="paginas">
+            <label for="tRadPaginas">Nº de páginas</label>
+        </div>
+
+        <p id="tParResumen"></p>
+        <p id="tParMensaje"></p>
+
+        <section id="tSctLibros"></section>
+
+        <div style="border: solid; padding: 10px; margin-top: 10px">
+            <p id="tParSinopsis">Pulse sobre un libro para ver su sinopsis.</p>
+            <button id="tButEjemplares" type="button" disabled>Ver los ejemplares del libro</button>
+        </div>
+    </main>
+</body>
+
+</html>

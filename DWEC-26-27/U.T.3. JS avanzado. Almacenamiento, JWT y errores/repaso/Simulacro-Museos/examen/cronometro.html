@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⏱️ Simulacro</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: grid; place-items: center; min-height: 100dvh; margin: 0; background: #1e2a38; color: white; }
+        #reloj { font-size: 6rem; font-variant-numeric: tabular-nums; }
+        .aviso { color: orange; }
+        .fin { color: #ff5c5c; }
+        button { font-size: 1.2rem; padding: 0.5rem 1.5rem; margin: 0 0.25rem; }
+        p { text-align: center; }
+    </style>
+</head>
+<body>
+    <main>
+        <p>Tiempo restante del simulacro</p>
+        <div id="reloj">--:--:--</div>
+        <p>
+            <button id="empezar">Empezar</button>
+            <button id="pausa" disabled>Pausa</button>
+        </p>
+        <p id="hitos"></p>
+    </main>
+
+    <script>
+        // Duración en minutos: cronometro.html?min=90 (por defecto 120)
+        const minutos = parseInt(new URLSearchParams(location.search).get('min')) || 120;
+        let restante = minutos * 60;
+        let intervalo = null;
+
+        const hitos = [
+            [0.10, 'Revisa los endpoints con endpoints.http'],
+            [0.25, 'El login debería funcionar ya'],
+            [0.50, 'Página de museos terminada'],
+            [0.75, 'Página de salas terminada'],
+            [0.90, 'Últimos minutos: revisa los errores y el spinner'],
+        ];
+
+        function pintar() {
+            const h = String(Math.floor(restante / 3600)).padStart(2, '0');
+            const m = String(Math.floor(restante % 3600 / 60)).padStart(2, '0');
+            const s = String(restante % 60).padStart(2, '0');
+            const reloj = document.querySelector('#reloj');
+            reloj.textContent = `${h}:${m}:${s}`;
+            reloj.className = restante === 0 ? 'fin' : restante <= 600 ? 'aviso' : '';
+
+            const transcurrido = 1 - restante / (minutos * 60);
+            const hito = hitos.filter(([p]) => transcurrido >= p).pop();
+            document.querySelector('#hitos').textContent = hito ? `Referencia: ${hito[1]}` : '';
+        }
+
+        function arrancar() {
+            intervalo = setInterval(() => {
+                restante = Math.max(0, restante - 1);
+                pintar();
+                if (restante === 0) {
+                    clearInterval(intervalo);
+                    intervalo = null;
+                    alert('¡Tiempo! Deja de escribir código.');
+                }
+            }, 1000);
+        }
+
+        document.querySelector('#empezar').addEventListener('click', e => {
+            e.target.disabled = true;
+            document.querySelector('#pausa').disabled = false;
+            arrancar();
+        });
+
+        document.querySelector('#pausa').addEventListener('click', e => {
+            if (intervalo) {
+                clearInterval(intervalo);
+                intervalo = null;
+                e.target.textContent = 'Seguir';
+            } else if (restante > 0) {
+                arrancar();
+                e.target.textContent = 'Pausa';
+            }
+        });
+
+        pintar();
+    </script>
+</body>
+</html>

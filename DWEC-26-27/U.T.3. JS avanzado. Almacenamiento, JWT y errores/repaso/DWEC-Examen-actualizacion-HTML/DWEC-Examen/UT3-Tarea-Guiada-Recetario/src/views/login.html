@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Recetario Arcas</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./login.js"></script>
+</head>
+<body>
+    <main class="main-app">
+        <form class="form-login" id="tFrmLogin">
+            <header><h1>Inicio de sesión</h1></header>
+
+            <label for="tTxtUsername">Usuario:</label>
+            <input type="text" id="tTxtUsername" required minlength="3" value="emilys">
+            <div>Introduce un usuario de al menos 3 caracteres.</div>
+
+            <label for="tPwdPassword">Contraseña:</label>
+            <input type="password" id="tPwdPassword" required value="emilyspass">
+            <div>La contraseña es obligatoria.</div>
+
+            <button type="submit" class="btn">Login</button>
+        </form>
+    </main>
+</body>
+</html>

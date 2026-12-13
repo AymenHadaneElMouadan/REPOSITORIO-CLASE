@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="module" src="visualizar_obras.js"></script>
+    <title>Museos 2027 🏛️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        table, tr, th, td {
+            border: solid 2px darkgreen;
+            border-collapse: collapse;
+        }
+    </style>
+
+</head>
+
+<body>
+    <header>
+        <span id="tSpanUsuario"></span>
+
+        <h1>Museos 2027 🏛️</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="./seleccionar_museo.html">Museos</a></li>
+            <li><a href="./seleccionar_sala.html">Salas</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h2>Obras</h2>
+        <h3>Museo: <span id="tSpanMuseo"></span></h3>
+        <h3>Sala: <span id="tSpanSala"></span></h3>
+    
+    
+        <label>Pulse 🔎 para ver la ficha de la obra:</label>
+        <table id="tTabObras">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Año</th>
+                    <th>🔎</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </main>
+</body>
+
+</html>

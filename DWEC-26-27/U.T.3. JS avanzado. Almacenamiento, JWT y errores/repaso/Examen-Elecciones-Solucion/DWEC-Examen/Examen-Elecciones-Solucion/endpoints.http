@@ -1,0 +1,38 @@
+### Valida un usuario y contraseña  → { ok, accessToken }
+POST http://127.0.0.1:3001/api/validate_user
+content-type: application/x-www-form-urlencoded
+
+username=aymen.hadane
+&password=ah
+
+### Login incorrecto  → 200 { ok: false, message }  (lo detecta el control data.ok)
+POST http://127.0.0.1:3001/api/validate_user
+content-type: application/json
+
+{ "username": "aymen.hadane", "password": "mal" }
+
+### ---------------------------------------------
+### Pega el accessToken del login en lugar de TOKEN
+
+### Recupera todos los partidos  → { ok, partidos: [{ id, nombreCorto, nombreLargo }] }
+GET http://127.0.0.1:3002/api/partidos
+Authorization: Bearer TOKEN
+
+### Recupera un partido por su identificador  → { ok, partido: { id, nombreCorto, nombreLargo, reseña } }
+GET http://127.0.0.1:3002/api/partido/6482d9c8
+Authorization: Bearer TOKEN
+
+### Recupera las circunscripciones en las que se presenta un partido  → { ok, circunscripciones: ['a1b2c3d4', ...] }  (SOLO ids)
+GET http://127.0.0.1:3002/api/partido/b6c2cc2e/circunscripciones
+Authorization: Bearer TOKEN
+
+### Recupera una circunscripción por su identificador  → { ok, circunscripcion: { id, nombre, escaños } }
+GET http://127.0.0.1:3002/api/circunscripcion/a1b2c3d4
+Authorization: Bearer TOKEN
+
+### Recupera los candidatos de un partido en una circunscripción  → { ok, candidatos: [{ id, orden, nombre, apellidos, curriculum }] }
+GET http://127.0.0.1:3002/api/partido/6482d9c8/circunscripcion/a1b2c3d4/candidatos
+Authorization: Bearer TOKEN
+
+### Sin token  → 401 { ok: false, message }
+GET http://127.0.0.1:3002/api/partidos

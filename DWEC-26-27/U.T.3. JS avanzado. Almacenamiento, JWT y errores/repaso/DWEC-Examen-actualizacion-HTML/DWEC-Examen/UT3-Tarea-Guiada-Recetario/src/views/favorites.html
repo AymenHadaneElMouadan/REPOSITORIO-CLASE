@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favoritas - Recetario Arcas</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./favorites.js"></script>
+</head>
+<body>
+    <header class="header-app">
+        <a class="title-app" href="./index.html">Recetario Arcas</a>
+        <nav>
+            <ul>
+                <li><a href="./index.html">Inicio</a></li>
+                <li><a href="./tags.html">Etiquetas</a></li>
+                <li><a href="./favorites.html">Favoritas</a></li>
+            </ul>
+        </nav>
+        <span id="tSpnFavorites" data-quantity="0" title="Recetas favoritas">⭐</span>
+        <div class="user">
+            <img id="tImgUser" alt="" hidden>
+            <span id="tSpnUser"></span>
+            <button type="button" id="tButLogin">Iniciar sesión</button>
+        </div>
+    </header>
+
+    <main class="main-app">
+        <h1>Recetas favoritas</h1>
+
+        <table id="tTabFavorites">
+            <thead>
+                <tr>
+                    <th>Receta</th>
+                    <th>Minutos</th>
+                    <th>Operación</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot>
+                <tr>
+                    <th>Tiempo total</th>
+                    <th id="tThTotal">0 min</th>
+                    <th></th>
+                </tr>
+            </tfoot>
+        </table>
+
+        <button type="button" class="btn" id="tButEmpty">Vaciar favoritas</button>
+    </main>
+</body>
+</html>

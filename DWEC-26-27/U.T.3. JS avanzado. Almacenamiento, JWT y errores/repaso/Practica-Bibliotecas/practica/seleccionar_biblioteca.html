@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="module" src="seleccionar_biblioteca.js"></script>
+    <title>Red de Bibliotecas 📚</title>
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; }
+        table, tr, th, td { border: solid 1px black; border-collapse: collapse; padding: 4px 8px; }
+        .mensaje-error { color: red; }
+        .mensaje-info { color: blue; }
+    </style>
+</head>
+
+<body>
+    <header style="display: flex; align-items: center; gap: 20px">
+        <h1>Red de Bibliotecas 📚</h1>
+        <span id="tSpanUsuario"></span>
+        <button id="tButSalir" type="button">Cerrar sesión</button>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="./seleccionar_biblioteca.html">Bibliotecas</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h2>Bibliotecas de la red</h2>
+        <p id="tParMensaje"></p>
+
+        <div style="display: flex; gap: 20px; align-items: flex-start">
+            <table id="tTabBibliotecas">
+                <thead>
+                    <tr>
+                        <th>Biblioteca</th>
+                        <th>Barrio</th>
+                    </tr>
+                </thead>
+                <tbody id="tTbodyBiblioteca"></tbody>
+            </table>
+
+            <aside id="tAsiDetalle" style="width: 40ch; border: solid; padding: 10px" hidden>
+                <h3 id="tH3Biblioteca"></h3>
+                <p>📍 <span id="tSpanDireccion"></span></p>
+                <p>🕘 <span id="tSpanHorario"></span></p>
+                <p>☎️ <span id="tSpanTelefono"></span></p>
+                <p>Libros en catálogo: <strong id="tStrTotalLibros"></strong></p>
+            </aside>
+        </div>
+
+        <br>
+        <button id="tButCatalogo" type="button" disabled>Consultar el catálogo de la biblioteca</button>
+    </main>
+</body>
+
+</html>

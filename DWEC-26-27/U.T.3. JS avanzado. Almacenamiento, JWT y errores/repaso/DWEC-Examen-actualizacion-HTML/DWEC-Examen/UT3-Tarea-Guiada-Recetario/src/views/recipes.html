@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recetas - Recetario Arcas</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./recipes.js"></script>
+</head>
+<body>
+    <header class="header-app">
+        <a class="title-app" href="./index.html">Recetario Arcas</a>
+        <nav>
+            <ul>
+                <li><a href="./index.html">Inicio</a></li>
+                <li><a href="./tags.html">Etiquetas</a></li>
+                <li><a href="./favorites.html">Favoritas</a></li>
+            </ul>
+        </nav>
+        <span id="tSpnFavorites" data-quantity="0" title="Recetas favoritas">⭐</span>
+        <div class="user">
+            <img id="tImgUser" alt="" hidden>
+            <span id="tSpnUser"></span>
+            <button type="button" id="tButLogin">Iniciar sesión</button>
+        </div>
+    </header>
+
+    <main class="main-app">
+        <h1 id="tH1Tag">Recetas</h1>
+
+        <div class="filters">
+            <label for="tSelDifficulty">Dificultad:</label>
+            <select id="tSelDifficulty">
+                <option value="">Todas</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+            </select>
+
+            <span>Ordenar por:</span>
+            <input type="radio" name="order" id="tRadName" value="name" checked>
+            <label for="tRadName">Nombre</label>
+            <input type="radio" name="order" id="tRadTime" value="time">
+            <label for="tRadTime">Tiempo</label>
+            <input type="radio" name="order" id="tRadRating" value="rating">
+            <label for="tRadRating">Valoración</label>
+        </div>
+
+        <p id="tParSummary"></p>
+        <p id="tParMessage" class="message" hidden></p>
+
+        <section id="tSctRecipes" class="container-cards"></section>
+
+        <div class="panel">
+            <div id="tDivDescription"></div>
+            <button type="button" class="btn" id="tButGotoRecipe" disabled>Elija una receta</button>
+        </div>
+    </main>
+</body>
+</html>
