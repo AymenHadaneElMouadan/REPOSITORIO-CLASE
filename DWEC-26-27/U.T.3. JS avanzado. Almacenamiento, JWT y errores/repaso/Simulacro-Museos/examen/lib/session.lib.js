@@ -13,6 +13,6 @@ export function checkToken(){
     return token
 }
 export function renderUsuario(token){
-    const {firstanme: nombre, lastname: apellido} = decodeToken(token);
+    const {firstname: nombre, lastname: apellido} = decodeToken(token);
     document.querySelector('#tSpanUsuario').textContent = `${nombre} ${apellido}`;
 }

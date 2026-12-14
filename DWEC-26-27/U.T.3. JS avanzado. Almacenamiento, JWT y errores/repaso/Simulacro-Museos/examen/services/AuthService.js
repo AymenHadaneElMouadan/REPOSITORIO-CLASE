@@ -2,7 +2,6 @@ export class AuthSerivce {
 
     async validateUser(username, password) {
         const url = 'http://127.0.0.1:3001/api/validate_user';
-
         let response;
         try {
             response = await fetch(url, {

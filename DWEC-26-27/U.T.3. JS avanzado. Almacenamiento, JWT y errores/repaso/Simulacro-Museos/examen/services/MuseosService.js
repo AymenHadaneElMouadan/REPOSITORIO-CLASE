@@ -116,7 +116,7 @@ export class MuseosService {
         return data.salas;
     }
 
-    async retrieveSalas(token, salaID) {
+    async retrieveSala(token, salaID) {
         const url = `http://127.0.0.1:3002/api/sala/${salaID}`;
 
         // Comprueba si el servidor está encendido
@@ -154,7 +154,7 @@ export class MuseosService {
 
         return data.sala;
     }
-        async retrieveSalas(token, museoID, salaID) {
+        async retrieveObras(token, museoID, salaID) {
         const url = `http://127.0.0.1:3002/api/museo/${museoID}/sala/${salaID}/obras`;
 
         // Comprueba si el servidor está encendido
