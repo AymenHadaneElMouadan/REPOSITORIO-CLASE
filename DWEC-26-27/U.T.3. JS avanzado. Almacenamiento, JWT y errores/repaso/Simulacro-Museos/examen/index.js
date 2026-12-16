@@ -16,16 +16,16 @@ async function loginHandler(){
     const password = document.querySelector('#tPwdClave').value
 
     if(!username || !password){
-        alert('Los datos del usuario son errones')
+        alert('Los datos del usuario son errones');
         return;
     }
     try{
         openSpinner();
         const token = await (new AuthSerivce().validateUser(username, password));
         window.localStorage.setItem(TOKEN_KEY, token);
-        window.location = './seleccionar_museo.html'
+        window.location = './seleccionar_museo.html';
     }catch(error){
-        alert('El usuario no esta regitrado en la BBDD' + error.message)
+        alert('El usuario no esta regitrado en la BBDD' + error.message);
     }finally{
         closeSpinner();
     }
